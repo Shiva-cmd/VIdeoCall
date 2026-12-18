@@ -53,14 +53,8 @@ A React Native (TypeScript) + Native Android (Kotlin) peer-to-peer video calling
    ```
    The generated APK will be located at:
    - `android/app/build/outputs/apk/release/app-release.apk`
-   - Shareable release copy: `deliverables/LocalVideoCall-v1.0.apk`
    *(Debug APK: `./gradlew assembleDebug` -> `android/app/build/outputs/apk/debug/app-debug.apk`)*
 
-4. **Install on Two Android Devices**:
-   ```sh
-   adb -s <DEVICE_A_SERIAL> install -r deliverables/LocalVideoCall-v1.0.apk
-   adb -s <DEVICE_B_SERIAL> install -r deliverables/LocalVideoCall-v1.0.apk
-   ```
 
 ## Two-Device Verification Walkthrough
 1. Connect **Device A** and **Device B** to the same Wi-Fi router (without AP isolation) or turn on Mobile Hotspot on Device A and connect Device B to it.
