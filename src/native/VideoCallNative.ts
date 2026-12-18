@@ -28,6 +28,7 @@ export interface RTCVideoViewProps extends ViewProps {
 interface VideoCallNativeInterface {
   startLocalServer(): Promise<ServerInfo>;
   stopLocalServer(): Promise<boolean>;
+  regenerateRoomId(): Promise<ServerInfo | string>;
   startDiscovery(): Promise<boolean>;
   stopDiscovery(): Promise<boolean>;
   connectToHost(ip: string, port: number, roomId: string): Promise<JoinResult>;
@@ -74,6 +75,7 @@ export type VideoCallEventMap = {
 export const VideoCallNative = {
   startLocalServer: () => NativeModule.startLocalServer(),
   stopLocalServer: () => NativeModule.stopLocalServer(),
+  regenerateRoomId: () => NativeModule.regenerateRoomId(),
   startDiscovery: () => NativeModule.startDiscovery(),
   stopDiscovery: () => NativeModule.stopDiscovery(),
   connectToHost: (ip: string, port: number, roomId = '') =>

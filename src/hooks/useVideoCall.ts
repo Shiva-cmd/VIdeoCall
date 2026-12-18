@@ -265,6 +265,23 @@ export function useVideoCall() {
     }
   }, []);
 
+  const regenerateRoomId = useCallback(async () => {
+    setErrorMessage(null);
+    const ok = await ensurePermissions();
+    if (!ok) return;
+    try {
+      const result = await VideoCallNative.regenerateRoomId();
+      if (typeof result === 'object' && result !== null && 'roomId' in result) {
+        setServerInfo(result);
+      }
+      appendLog('Generated new Room ID');
+    } catch (e: unknown) {
+      const msg =
+        e instanceof Error ? e.message : 'Failed to generate new Room ID';
+      setErrorMessage(msg);
+    }
+  }, [appendLog, ensurePermissions]);
+
   const startNsdDiscovery = useCallback(async () => {
     setErrorMessage(null);
     const ok = await ensurePermissions();
@@ -460,6 +477,7 @@ export function useVideoCall() {
     openAppSettings,
     startHostServer,
     stopHostServer,
+    regenerateRoomId,
     startNsdDiscovery,
     stopNsdDiscovery,
     connectToHost,

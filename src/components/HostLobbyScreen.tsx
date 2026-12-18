@@ -14,6 +14,7 @@ interface HostLobbyScreenProps {
   logs: CallLogEntry[];
   onStartServer: () => void;
   onStopServer: () => void;
+  onRegenerateRoomId: () => void;
 }
 
 export function HostLobbyScreen({
@@ -22,6 +23,7 @@ export function HostLobbyScreen({
   logs,
   onStartServer,
   onStopServer,
+  onRegenerateRoomId,
 }: HostLobbyScreenProps) {
   const isRunning =
     connection.mode === 'host' &&
@@ -71,8 +73,18 @@ export function HostLobbyScreen({
         {isRunning && serverInfo && (
           <View style={styles.detailsBox}>
             <View style={styles.roomRow}>
-              <Text style={styles.detailLabel}>Room ID</Text>
-              <Text style={styles.roomCode}>{serverInfo.roomId}</Text>
+              <View>
+                <Text style={styles.detailLabel}>Room ID</Text>
+                <Text style={styles.roomCode}>{serverInfo.roomId}</Text>
+              </View>
+              <Pressable
+                style={({ pressed }) => [
+                  styles.newRoomBtn,
+                  pressed && styles.pressed,
+                ]}
+                onPress={onRegenerateRoomId}>
+                <Text style={styles.newRoomText}>New Room</Text>
+              </Pressable>
             </View>
 
             <View style={styles.divider} />
@@ -193,6 +205,19 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: 3,
     fontFamily: 'monospace',
+  },
+  newRoomBtn: {
+    backgroundColor: '#1E293B',
+    borderWidth: 1,
+    borderColor: '#334155',
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 10,
+  },
+  newRoomText: {
+    color: '#E2E8F0',
+    fontSize: 12,
+    fontWeight: '700',
   },
   divider: {
     height: 1,

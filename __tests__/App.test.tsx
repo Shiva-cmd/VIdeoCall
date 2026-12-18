@@ -32,6 +32,7 @@ jest.mock('react-native', () => {
       ipAddresses: ['192.168.1.10'],
     }),
     stopLocalServer: jest.fn().mockResolvedValue(true),
+    regenerateRoomId: jest.fn().mockResolvedValue('A7K9M2'),
     startDiscovery: jest.fn().mockResolvedValue(true),
     stopDiscovery: jest.fn().mockResolvedValue(true),
     connectToHost: jest.fn().mockResolvedValue({

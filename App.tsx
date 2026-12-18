@@ -39,6 +39,7 @@ function AppContent() {
     openAppSettings,
     startHostServer,
     stopHostServer,
+    regenerateRoomId,
     startNsdDiscovery,
     stopNsdDiscovery,
     connectToHost,
@@ -184,6 +185,7 @@ function AppContent() {
           logs={logs}
           onStartServer={startHostServer}
           onStopServer={stopHostServer}
+          onRegenerateRoomId={regenerateRoomId}
         />
       ) : (
         <ClientLobbyScreen

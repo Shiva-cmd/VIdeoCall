@@ -54,6 +54,7 @@ class VideoCallModule(private val reactContext: ReactApplicationContext) :
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private val scheduler = Executors.newSingleThreadScheduledExecutor()
+    private val prefs = reactContext.getSharedPreferences("videocall_prefs", Context.MODE_PRIVATE)
 
     private var listenerCount = 0
 
@@ -265,7 +266,7 @@ class VideoCallModule(private val reactContext: ReactApplicationContext) :
             stopServerInternal()
 
             currentMode = "host"
-            val roomId = NetworkUtils.generateRoomId()
+            val roomId = getOrCreateHostRoomId()
             currentRoomId = roomId
             updateConnectionState("starting", "Starting local signaling server")
 
@@ -347,12 +348,23 @@ class VideoCallModule(private val reactContext: ReactApplicationContext) :
     }
 
     @ReactMethod
+    fun regenerateRoomId(promise: Promise) {
+        val newRoomId = NetworkUtils.generateRoomId()
+        prefs.edit().putString("host_room_id", newRoomId).apply()
+        if (currentMode == "host" && signalingServer != null) {
+            startLocalServer(promise)
+        } else {
+            currentRoomId = newRoomId
+            promise.resolve(newRoomId)
+        }
+    }
+
+    @ReactMethod
     fun stopLocalServer(promise: Promise) {
         try {
             cleanupCallResources("Host closed server", sendRemoteEnd = true, finalState = "idle")
             stopServerInternal()
             currentMode = "idle"
-            currentRoomId = ""
             currentPeerName = ""
             updateConnectionState("idle", "Server stopped")
             promise.resolve(true)
@@ -882,6 +894,14 @@ class VideoCallModule(private val reactContext: ReactApplicationContext) :
         if (manual) {
             pendingConnectPromise.getAndSet(null)?.reject("DISCONNECTED", "Connection cancelled")
         }
+    }
+
+    private fun getOrCreateHostRoomId(): String {
+        val existing = prefs.getString("host_room_id", null)?.trim().orEmpty()
+        if (existing.isNotEmpty()) return existing
+        val generated = NetworkUtils.generateRoomId()
+        prefs.edit().putString("host_room_id", generated).apply()
+        return generated
     }
 
     private fun hasLocalNetworkPermission(): Boolean {
