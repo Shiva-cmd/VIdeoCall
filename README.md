@@ -22,8 +22,8 @@ A React Native (TypeScript) + Native Android (Kotlin) peer-to-peer video calling
 | README & setup instructions | [`README.md`](README.md) |
 | Architecture & signaling flow diagram | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | List of dependencies used | See [Tech Stack & Dependencies](#tech-stack--dependencies), [`package.json`](package.json), and [`android/app/build.gradle`](android/app/build.gradle) |
-| APK for testing | [`deliverables/LocalVideoCall-v1.0.apk`](deliverables/LocalVideoCall-v1.0.apk) (also [`android/app/build/outputs/apk/release/app-release.apk`](android/app/build/outputs/apk/release/app-release.apk)) |
-| Screen recording of a two-device video call | Recorded separately on two physical Android devices (attach/link in submission) |
+| APK for testing | [Download APK (Google Drive)](https://drive.google.com/file/d/1-qrsxK44zHzhfqkn8Wi3cDOEsmjqk637/view?usp=sharing) / [`deliverables/LocalVideoCall-v1.0.apk`](deliverables/LocalVideoCall-v1.0.apk) |
+| Screen recording of a two-device video call | [Demo Video 1 (Google Drive)](https://drive.google.com/file/d/1GPFoRPuUjrIQZTkxp6VboBOdbrbna_ef/view?usp=sharing) • [Demo Video 2 (Google Drive)](https://drive.google.com/file/d/1hQ6lu9UbAwDj1iqfxBEdsu70U2oWLcd6/view?usp=sharing) |
 | Connection handling & lifecycle documentation | [`docs/LIFECYCLE_AND_LIMITATIONS.md`](docs/LIFECYCLE_AND_LIMITATIONS.md) |
 | Known limitations & unresolved issues | [`docs/LIFECYCLE_AND_LIMITATIONS.md`](docs/LIFECYCLE_AND_LIMITATIONS.md#4-known-limitations--unresolved-issues) |
 
